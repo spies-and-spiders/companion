@@ -1,6 +1,6 @@
 {:paths ["src" "target/classes"]
- :deps  {org.clojure/clojure         {:mvn/version "1.12.7"}
-         metosin/malli               {:mvn/version "0.20.3"}
+ :deps  {org.clojure/clojure         {:mvn/version "1.12.8"}
+         metosin/malli               {:mvn/version "0.20.4"}
          com.github.dekelpilli/randy {:mvn/version "0.0.43"}}
 
  ;; The Java interfaces under sdk/src must be compiled before `sns.sdk.protocols`
