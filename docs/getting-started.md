@@ -56,7 +56,7 @@ setting annotated.
 java -jar companion-<version>-standalone.jar --config my-campaign.edn
 ```
 
-Open <http://localhost:8080> and press **Generate Trinkets**.
+Open <http://localhost:8080> and press **Generate** on the Trinkets card.
 
 Relative paths in the config, such as a data plugin's `:source`, are resolved
 against the directory you run the app from, so it's simplest to keep the config,

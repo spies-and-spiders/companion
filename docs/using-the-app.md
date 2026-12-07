@@ -70,8 +70,7 @@ over one to preview it (hold Alt to keep the preview open), `✕` to drop it, or
 **Clear** to empty the list. Whether results are saved automatically or only with
 **Save to history** depends on the [history setting](history.md).
 
-Every result is tagged with two random words, shown behind the **W** badge in
-the corner of the card. They give each result a name you can refer to, for
+Every result is tagged with two random words, shown in the top-right corner of the card. They give each result a name you can refer to, for
 example to match a history entry to a Discord message.
 
 ## Sending to Discord

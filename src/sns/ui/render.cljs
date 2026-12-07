@@ -192,13 +192,9 @@
        [:button.action {:on {:click [(conj event idx)]}} label]])
     [:button.action {:on {:click [event]}} label]))
 
-(defn- words-badge
-  "The result's words, revealed on hover."
-  [words]
+(defn- words-line [words]
   (when (seq words)
-    [:span.words {:title (str/join " " words)}
-     [:span.words__mark "W"]
-     [:span.words__text (str/join " " words)]]))
+    [:p.sigil__words (str/join " " words)]))
 
 (defn- changes
   "A predicate for whether rendered text is new since `previous`."
@@ -218,11 +214,11 @@
            vars     (:loot/vars vm)]
        [:article.sigil {:replicant/key (:loot/title vm)}
         [:div.sigil__frame
-         (words-badge (:loot/words vm))
+         (words-line (:loot/words vm))
          (when-let [subtitle (some-> (:loot/subtitle vm) (template/render vars))]
-           (marked changed? subtitle [:p.sigil__eyebrow subtitle]))
+           (marked changed? subtitle [:p.sigil__subtitle subtitle]))
          (let [title (template/render (:loot/title vm) vars)]
-           (marked changed? title [:h2.sigil__title title]))
+           (marked changed? title [:h3.sigil__title title]))
          [:div.sigil__body
           (keep (partial block spies changed? vars) (:loot/sections vm))]
          (when (seq (:loot/actions vm))
@@ -433,7 +429,7 @@
     (let [loot-vars (:loot/vars vm)]
       [:article.sigil.sigil--edit {:replicant/key "result-editor"}
        [:div.sigil__frame
-        [:h2.sigil__title (template/render (:loot/title vm) loot-vars)]
+        [:h3.sigil__title (template/render (:loot/title vm) loot-vars)]
         [:details.fold {:replicant/key "text-loot"}
          [:summary.fold__summary
           [:span.fold__preview (:loot/title vm)]
@@ -492,7 +488,7 @@
   (when-let [{:keys [key-label] :as declaration} (:store/manual spec)]
     (let [key-label (or key-label "Entry")]
       [:section.manual
-       [:p.summon__eyebrow key-label]
+       [:h3.section-title key-label]
        [:ul.manual__rows
         (for [[k v] (sort-by key manual)]
           (manual-row plugin declaration k v))
@@ -510,17 +506,16 @@
 (defn- modifier [{:keys [hidden?]}]
   (when hidden? "discipline--transient"))
 
-(defn- page-button [active? id glyph label modifier]
+(defn- page-button [active? id label modifier]
   [:button.discipline {:class [(when active? "discipline--active") modifier]
                        :on    {:click [[:ui/select-page id]]}}
-   [:span.discipline__glyph glyph]
    [:span.discipline__name label]])
 
 (defn- type-list [rows page]
   [:ul.rail__list
-   (for [{:keys [id label glyph] :as row} rows]
+   (for [{:keys [id label] :as row} rows]
      [:li {:replicant/key id}
-      (page-button (= id page) id glyph label (modifier row))])])
+      (page-button (= id page) id label (modifier row))])])
 
 (def ^:private default-section "Loot")
 
@@ -538,20 +533,18 @@
       (or (str/blank? q)
           (str/includes? (str/lower-case (str label)) q)))))
 
-(defn picker [{:keys [pages sections page type-filter browser-storage?] :as state}]
+(defn picker [{:keys [pages sections page type-filter] :as state}]
   (let [match?  (matcher type-filter)
         ;; A page matches on its own label or any of its tools'.
         pages   (into []
-                      (comp (filter (fn [{:keys [label tools]}]
-                                      (or (match? label)
-                                          (some #(match? (:label (state/spec state %))) tools))))
-                            (map #(assoc % :glyph "❖")))
+                      (filter (fn [{:keys [label tools]}]
+                                (or (match? label)
+                                    (some #(match? (:label (state/spec state %))) tools))))
                       pages)
         ;; Hidden types only appear while they're the page on screen.
         plugins (into []
-                      (comp (filter #(and (or (not (:hidden? %)) (= page (:id %)))
-                                          (match? (:label %))))
-                            (map #(assoc % :glyph "◆")))
+                      (filter #(and (or (not (:hidden? %)) (= page (:id %)))
+                                    (match? (:label %))))
                       (:loot-types state))]
     [:nav.rail
      (when (seq (:loot-table state))
@@ -565,14 +558,10 @@
        :on          {:input [[:ui/set-type-filter [:event.target/value]]]}}]
      (for [[section rows] (by-section sections (into pages plugins))]
        [:div.rail__section {:replicant/key section}
-        [:p.rail__eyebrow section]
+        [:p.rail__heading section]
         (type-list rows page)])
      [:button.rail__export {:on {:click [[:ui/export]]}}
-      "Download state"]
-     [:p.rail__hint
-      (if browser-storage?
-        "Download a copy of your local state to use it for a local deployment, or just as a backup."
-        "A ZIP of all application state data.")]]))
+      "Download state"]]))
 
 ;; --- loot table ----------------------------------------------------------------
 
@@ -586,7 +575,7 @@
   (let [n    (actions/roll-number roll-n)
         hit? (fn [{:keys [ranges]}] (and n (some (fn [[from to]] (<= from n to)) ranges)))]
     [:section.loot-table
-     [:p.summon__eyebrow "Loot table"]
+     [:h2.section-title "Loot table"]
      [:div.roll-group
       [:input.roll__input
        {:type        "number"
@@ -636,7 +625,7 @@
   (when (seq entries)
     [:section.history
      [:div.history__head
-      [:p.summon__eyebrow "History"]
+      [:h3.section-title "History"]
       [:button.action-btn {:on {:click [[:ui/history-clear plugin]]}} "Clear"]]
      [:ul.history__list
       (map-indexed

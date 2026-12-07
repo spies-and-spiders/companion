@@ -19,12 +19,12 @@
       [:div.card {:replicant/key id}
        (render/manual-editor spec manual manual-key)
        [:section.summon
-        [:p.summon__eyebrow (:label spec)]
+        [:h2.card__title (:label spec)]
         (render/input-form spec inputs)
         [:button.generate {:on {:click [[:ui/generate id]]}}
          (if loading?
            "Summoning…"
-           (or (:generate-label spec) (str "Generate " (:label spec))))]]
+           (or (:generate-label spec) "Generate"))]]
        (if editing?
          (render/result-editor id result drafts)
          (render/result result (:spies state) action-inputs previous))

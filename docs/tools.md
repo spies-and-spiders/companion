@@ -55,7 +55,7 @@ it:
 | Key                  | What it does |
 |----------------------|--------------|
 | `:inputs`            | Form fields shown above the generate button. See [Form inputs](inputs.md). |
-| `:generate-label`    | Replaces the button's "Generate &lt;label&gt;" text. |
+| `:generate-label`    | Replaces the button's "Generate" text. |
 | `:hidden?`           | Keeps it off the rail. See below. |
 | `:history`           | Overrides the global [history setting](history.md) for this plugin. |
 | `:store/collections` | The [state](state.md) collections it uses. |
