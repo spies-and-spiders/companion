@@ -2,7 +2,7 @@
   "name": "sns-companion",
   "private": true,
   "devDependencies": {
-    "playwright": "^1.65.1",
+    "playwright": "^1.65.2",
     "shadow-cljs": "3.5.15"
   },
   "scripts": {
@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@budibase/handlebars-helpers": "^0.14.3",
-    "fflate": "^0.8.3",
+    "fflate": "^0.8.4",
     "handlebars": "^4.7.10",
     "util": "^0.12.5"
   }
