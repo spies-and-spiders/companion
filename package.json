@@ -2,8 +2,8 @@
   "name": "sns-companion",
   "private": true,
   "devDependencies": {
-    "playwright": "^1.65.2",
-    "shadow-cljs": "3.5.15"
+    "playwright": "^1.66.0",
+    "shadow-cljs": "3.6.0"
   },
   "scripts": {
     "watch": "shadow-cljs watch app",
