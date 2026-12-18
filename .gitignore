@@ -24,3 +24,4 @@ plugin-output.schema.json
 outdated.json
 # Local runtime config — not committed; a worked example lives in examples/
 /config.edn
+.openidea/

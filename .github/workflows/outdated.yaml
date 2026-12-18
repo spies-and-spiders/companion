@@ -26,7 +26,7 @@ jobs:
           cli: latest
 
       - name: Upgrade dependencies
-        run: clojure -Moutdated --reporter=json | tee outdated.json
+        run: clojure -Moutdated --skip=github-action --reporter=json | tee outdated.json
 
       - name: Push branch and open PR
         env:
